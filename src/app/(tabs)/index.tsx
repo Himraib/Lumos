@@ -1,4 +1,5 @@
 
+import { useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
@@ -11,12 +12,12 @@ import {
   View,
 } from "react-native";
 
-import { useRouter } from "expo-router";
+import { useFavoris } from "../../context/FavorisContext";
 
-// Adresse de notre API Harry Potter
+// Adresse de l'API Harry Potter
 const API = "https://potterapi-fedeperin.vercel.app/fr/characters";
 
-// Type des données reçues depuis l'API
+// Type des personnages
 type Personnage = {
   fullName: string;
   nickname: string;
@@ -29,6 +30,11 @@ type Personnage = {
 export default function Index() {
   const router = useRouter();
 
+  // Gestion des favoris
+  const { favoris, pret, toggleFavori } = useFavoris();
+  const [favorisOnly, setFavorisOnly] = useState(false);
+
+  // Gestion des personnages
   const [personnages, setPersonnages] = useState<Personnage[]>([]);
   const [search, setSearch] = useState("");
   const [chargement, setChargement] = useState(true);
@@ -56,39 +62,47 @@ export default function Index() {
     charger();
   }, []);
 
-  // Rechercher un personnage
+  // Recherche et filtre des favoris
   const visibles = personnages
     .map((personnage, index) => ({
       ...personnage,
       id: index,
     }))
-    .filter((personnage) =>
-      personnage.fullName
-        .toLowerCase()
-        .includes(search.toLowerCase())
+    .filter(
+      (personnage) =>
+        personnage.fullName
+          .toLowerCase()
+          .includes(search.toLowerCase()) &&
+        (!favorisOnly || favoris.includes(personnage.id))
     );
 
+  // Affichage pendant le chargement
   if (chargement) {
     return (
       <View style={styles.centre}>
         <ActivityIndicator size="large" color="#D4AF37" />
-        <Text>Chargement des personnages...</Text>
+        <Text style={styles.message}>
+          Chargement des personnages...
+        </Text>
       </View>
     );
   }
 
+  // Gestion des erreurs
   if (erreur) {
     return (
       <View style={styles.centre}>
-        <Text>{erreur}</Text>
+        <Text style={styles.message}>{erreur}</Text>
       </View>
     );
   }
 
   return (
     <View style={styles.container}>
+      {/* Titre */}
       <Text style={styles.titre}>Lumos ✨</Text>
 
+      {/* Barre de recherche */}
       <TextInput
         style={styles.recherche}
         placeholder="Rechercher un personnage..."
@@ -97,42 +111,100 @@ export default function Index() {
         onChangeText={setSearch}
       />
 
+      {/* Bouton pour afficher les favoris */}
+      <View style={styles.ligneFavoris}>
+        <Pressable
+          style={[
+            styles.boutonFavoris,
+            favorisOnly && styles.boutonFavorisActif,
+          ]}
+          disabled={!pret}
+          onPress={() => setFavorisOnly(!favorisOnly)}
+        >
+          <Text style={styles.coeurFavoris}>
+            {favorisOnly ? "♥" : "♡"}
+          </Text>
+
+          <Text style={styles.texteFavoris}>
+            {favorisOnly ? "Tout afficher" : "Mes favoris"}
+          </Text>
+
+          {!favorisOnly && (
+            <View style={styles.compteurFavoris}>
+              <Text style={styles.nombreFavoris}>
+                {favoris.length}
+              </Text>
+            </View>
+          )}
+        </Pressable>
+      </View>
+
+      {/* Liste des personnages */}
       <FlatList
         data={visibles}
         keyExtractor={(item) => String(item.id)}
         contentContainerStyle={{ paddingBottom: 20 }}
-        renderItem={({ item }) => (
-          <Pressable
-            style={styles.carte}
-            onPress={() =>
-              router.push(`/personnage/${item.id}`)
-            }
-          >
-            {item.image ? (
-              <Image
-                source={{ uri: item.image }}
-                style={styles.image}
-              />
-            ) : (
-              <View style={styles.imageVide}>
-                <Text style={{ fontSize: 30 }}>🧙</Text>
+        extraData={favoris}
+        renderItem={({ item }) => {
+          const estFavori = favoris.includes(item.id);
+
+          return (
+            <Pressable
+              style={styles.carte}
+              onPress={() =>
+                router.push(`/personnage/${item.id}`)
+              }
+            >
+              {/* Image du personnage */}
+              {item.image ? (
+                <Image
+                  source={{ uri: item.image }}
+                  style={styles.image}
+                />
+              ) : (
+                <View style={styles.imageVide}>
+                  <Text style={{ fontSize: 30 }}>🧙</Text>
+                </View>
+              )}
+
+              {/* Informations */}
+              <View style={styles.infos}>
+                <Text style={styles.nom}>
+                  {item.fullName}
+                </Text>
+
+                <Text style={styles.maison}>
+                  {item.hogwartsHouse || "Maison inconnue"}
+                </Text>
               </View>
-            )}
 
-            <View style={styles.infos}>
-              <Text style={styles.nom}>
-                {item.fullName}
-              </Text>
-
-              <Text style={styles.maison}>
-                {item.hogwartsHouse || "Maison inconnue"}
-              </Text>
-            </View>
-          </Pressable>
-        )}
+              {/* Bouton cœur cliquable */}
+              <Pressable
+                style={styles.boutonCoeur}
+                disabled={!pret}
+                accessibilityRole="button"
+                accessibilityLabel={
+                  estFavori
+                    ? `Retirer ${item.fullName} des favoris`
+                    : `Ajouter ${item.fullName} aux favoris`
+                }
+                onPress={(event) => {
+                  event.stopPropagation();
+                  toggleFavori(item.id);
+                }}
+              >
+                <Text style={styles.coeurCarte}>
+                  {estFavori ? "♥" : "♡"}
+                </Text>
+              </Pressable>
+            </Pressable>
+          );
+        }}
         ListEmptyComponent={
           <Text style={styles.aucun}>
-            Aucun personnage trouvé
+            {favorisOnly
+              ? "Aucun personnage favori trouvé"
+              : "Aucun personnage trouvé"}
           </Text>
         }
       />
@@ -151,6 +223,12 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: "center",
     justifyContent: "center",
+    backgroundColor: "#151B2E",
+  },
+
+  message: {
+    color: "#F5F0E6",
+    marginTop: 12,
   },
 
   titre: {
@@ -211,8 +289,73 @@ const styles = StyleSheet.create({
   },
 
   aucun: {
-    color: "white",
+    color: "#F5F0E6",
     textAlign: "center",
     marginTop: 30,
+  },
+
+  // Bouton Mes favoris
+  ligneFavoris: {
+    flexDirection: "row",
+    justifyContent: "flex-end",
+    marginBottom: 20,
+  },
+
+  boutonFavoris: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#252D43",
+    borderWidth: 1,
+    borderColor: "#D4AF37",
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    borderRadius: 30,
+    gap: 8,
+  },
+
+  boutonFavorisActif: {
+    backgroundColor: "#740E25",
+  },
+
+  coeurFavoris: {
+    fontSize: 24,
+    color: "#D4AF37",
+  },
+
+  texteFavoris: {
+    color: "#F5F0E6",
+    fontSize: 15,
+    fontWeight: "bold",
+  },
+
+  compteurFavoris: {
+    backgroundColor: "#D4AF37",
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: 20,
+  },
+
+  nombreFavoris: {
+    color: "#151B2E",
+    fontSize: 13,
+    fontWeight: "bold",
+  },
+
+  // Bouton cœur sur chaque carte
+  boutonCoeur: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: "#151B2E",
+    borderWidth: 1,
+    borderColor: "#D4AF37",
+    alignItems: "center",
+    justifyContent: "center",
+    marginLeft: 8,
+  },
+
+  coeurCarte: {
+    fontSize: 28,
+    color: "#D4AF37",
   },
 });
