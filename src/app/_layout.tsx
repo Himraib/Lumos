@@ -25,6 +25,10 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="personnage/[id]" options={{ title: "Personnage" }} />
         <Stack.Screen name="favoris" options={{ title: "Mes favoris" }} />
+        <Stack.Screen
+          name="choisir/[categorie]"
+          options={{ title: "Choisir", presentation: "modal" }}
+        />
       </Stack>
     </DonneesUtilisateurProvider>
   );

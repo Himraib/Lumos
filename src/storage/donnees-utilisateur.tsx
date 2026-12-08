@@ -13,14 +13,23 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 export type Categorie = "personnages" | "maisons" | "livres" | "sorts";
 
+// Catégories dont on peut choisir le préféré (la maison est tirée au sort).
+export type CategoriePreferee = "personnages" | "livres" | "sorts";
+
 type DonneesUtilisateur = {
   favoris: Record<Categorie, number[]>;
+  preferes: Record<CategoriePreferee, number | null>;
+  maison: number | null; // choisie par le Choixpeau
+  photoProfil: string | null; // photo de l'appareil
 };
 
 const CLE = "lumos:donnees-utilisateur";
 
 const VIDE: DonneesUtilisateur = {
   favoris: { personnages: [], maisons: [], livres: [], sorts: [] },
+  preferes: { personnages: null, livres: null, sorts: null },
+  maison: null,
+  photoProfil: null,
 };
 
 type ContexteDonnees = {
@@ -28,6 +37,9 @@ type ContexteDonnees = {
   pret: boolean; // false tant que AsyncStorage n'a pas été lu
   estFavori: (categorie: Categorie, index: number) => boolean;
   basculerFavori: (categorie: Categorie, index: number) => void;
+  choisirPrefere: (categorie: CategoriePreferee, index: number | null) => void;
+  attribuerMaison: (indicesMaisons: number[]) => Promise<void>;
+  definirPhotoProfil: (uri: string | null) => void;
 };
 
 const Contexte = createContext<ContexteDonnees | null>(null);
@@ -71,8 +83,34 @@ export function DonneesUtilisateurProvider({ children }: { children: ReactNode }
     sauvegarder({ ...donnees, favoris: { ...donnees.favoris, [categorie]: nouvelleListe } });
   }
 
+  function choisirPrefere(categorie: CategoriePreferee, index: number | null) {
+    sauvegarder({ ...donnees, preferes: { ...donnees.preferes, [categorie]: index } });
+  }
+
+  // Le Choixpeau tire une maison au hasard. Une seule fois : ensuite elle ne change plus.
+  async function attribuerMaison(indicesMaisons: number[]) {
+    if (donnees.maison !== null || indicesMaisons.length === 0) return;
+    const tirage = Math.floor(Math.random() * indicesMaisons.length);
+    await sauvegarder({ ...donnees, maison: indicesMaisons[tirage] });
+  }
+
+  // null = revenir à l'image du personnage préféré.
+  function definirPhotoProfil(uri: string | null) {
+    sauvegarder({ ...donnees, photoProfil: uri });
+  }
+
   return (
-    <Contexte.Provider value={{ donnees, pret, estFavori, basculerFavori }}>
+    <Contexte.Provider
+      value={{
+        donnees,
+        pret,
+        estFavori,
+        basculerFavori,
+        choisirPrefere,
+        attribuerMaison,
+        definirPhotoProfil,
+      }}
+    >
       {children}
     </Contexte.Provider>
   );
