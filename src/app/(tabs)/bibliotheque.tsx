@@ -10,31 +10,16 @@ import {
   View,
 } from "react-native";
 
-const API = "https://potterapi-fedeperin.vercel.app/fr";
+import { getLivres, getSorts } from "../../api/potter";
+import type { Livre, Sort } from "../../api/potter";
 
 type Catalogue = "sorts" | "livres";
-
-type Sort = {
-  spell: string;
-  use: string;
-  index: number;
-};
-
-type Livre = {
-  number: number;
-  title: string;
-  originalTitle: string;
-  description: string;
-  pages: number;
-  cover: string;
-  index: number;
-};
 
 export default function Bibliotheque() {
   const [catalogue, setCatalogue] = useState<Catalogue>("sorts");
   const [sorts, setSorts] = useState<Sort[]>([]);
   const [livres, setLivres] = useState<Livre[]>([]);
-  const [search, setSearch] = useState("");
+  const [recherche, setRecherche] = useState("");
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
   const [tentative, setTentative] = useState(0);
@@ -49,33 +34,30 @@ export default function Bibliotheque() {
       setErreur("");
 
       try {
-        const ressource = catalogue === "sorts" ? "spells" : "books";
-        const reponse = await fetch(`${API}/${ressource}`, {
-          signal: controleur.signal,
-        });
-
-        if (!reponse.ok) {
-          throw new Error("Erreur API");
-        }
-
         if (catalogue === "sorts") {
-          const data: Sort[] = await reponse.json();
-          if (actif) setSorts(data);
+          const donnees = await getSorts(controleur.signal);
+          if (actif) {
+            setSorts(donnees);
+          }
         } else {
-          const data: Livre[] = await reponse.json();
-          if (actif) setLivres(data);
+          const donnees = await getLivres(controleur.signal);
+          if (actif) {
+            setLivres(donnees);
+          }
         }
       } catch {
         if (actif) {
           setErreur(
             controleur.signal.aborted
               ? "La connexion à l’API a expiré. Vérifie ta connexion puis réessaie."
-              : `Impossible de charger les ${catalogue === "sorts" ? "sorts" : "livres"}.`,
+              : `Impossible de charger les ${catalogue}.`,
           );
         }
       } finally {
         clearTimeout(delai);
-        if (actif) setChargement(false);
+        if (actif) {
+          setChargement(false);
+        }
       }
     }
 
@@ -88,14 +70,14 @@ export default function Bibliotheque() {
     };
   }, [catalogue, tentative]);
 
-  const recherche = search.trim().toLocaleLowerCase();
+  const texteRecherche = recherche.trim().toLocaleLowerCase();
   const sortsVisibles = sorts.filter((sort) =>
-    `${sort.spell} ${sort.use}`.toLocaleLowerCase().includes(recherche),
+    `${sort.spell} ${sort.use}`.toLocaleLowerCase().includes(texteRecherche),
   );
   const livresVisibles = livres.filter((livre) =>
     `${livre.title} ${livre.originalTitle} ${livre.description}`
       .toLocaleLowerCase()
-      .includes(recherche),
+      .includes(texteRecherche),
   );
 
   return (
@@ -103,34 +85,34 @@ export default function Bibliotheque() {
       <Text style={styles.titre}>Bibliothèque magique ✨</Text>
 
       <View style={styles.selecteur}>
-        {(["sorts", "livres"] as const).map((option) => {
-          const actif = catalogue === option;
-          return (
-            <Pressable
-              key={option}
-              accessibilityRole="button"
-              accessibilityState={{ selected: actif }}
-              onPress={() => setCatalogue(option)}
-              style={[styles.option, actif && styles.optionActive]}
-            >
-              <Text style={[styles.texteOption, actif && styles.texteActif]}>
-                {option === "sorts" ? "Sorts" : "Livres"}
-              </Text>
-            </Pressable>
-          );
-        })}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ selected: catalogue === "sorts" }}
+          onPress={() => setCatalogue("sorts")}
+          style={[styles.option, catalogue === "sorts" && styles.optionActive]}
+        >
+          <Text style={[styles.texteOption, catalogue === "sorts" && styles.texteActif]}>
+            Sorts
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ selected: catalogue === "livres" }}
+          onPress={() => setCatalogue("livres")}
+          style={[styles.option, catalogue === "livres" && styles.optionActive]}
+        >
+          <Text style={[styles.texteOption, catalogue === "livres" && styles.texteActif]}>
+            Livres
+          </Text>
+        </Pressable>
       </View>
 
       <TextInput
         style={styles.recherche}
-        placeholder={
-          catalogue === "sorts"
-            ? "Rechercher un sort..."
-            : "Rechercher un livre..."
-        }
+        placeholder={`Rechercher un ${catalogue === "sorts" ? "sort" : "livre"}...`}
         placeholderTextColor="#A0A0A0"
-        value={search}
-        onChangeText={setSearch}
+        value={recherche}
+        onChangeText={setRecherche}
       />
 
       <View style={styles.contenu}>
@@ -138,7 +120,7 @@ export default function Bibliotheque() {
           <View style={styles.etat}>
             <ActivityIndicator size="large" color="#D4AF37" />
             <Text style={styles.message}>
-              Chargement des {catalogue === "sorts" ? "sorts" : "livres"}...
+              Chargement des {catalogue}...
             </Text>
           </View>
         ) : erreur ? (
@@ -146,7 +128,7 @@ export default function Bibliotheque() {
             <Text style={styles.message}>{erreur}</Text>
             <Pressable
               style={styles.reessayer}
-              onPress={() => setTentative((valeur) => valeur + 1)}
+              onPress={() => setTentative(tentative + 1)}
             >
               <Text style={styles.texteActif}>Réessayer</Text>
             </Pressable>
@@ -154,7 +136,7 @@ export default function Bibliotheque() {
         ) : catalogue === "sorts" ? (
           <FlatList
             data={sortsVisibles}
-            keyExtractor={(item) => String(item.index)}
+            keyExtractor={(sort) => String(sort.index)}
             contentContainerStyle={styles.liste}
             renderItem={({ item }) => (
               <View style={styles.carteSort}>
@@ -174,7 +156,7 @@ export default function Bibliotheque() {
         ) : (
           <FlatList
             data={livresVisibles}
-            keyExtractor={(item) => String(item.number)}
+            keyExtractor={(livre) => String(livre.number)}
             contentContainerStyle={styles.liste}
             renderItem={({ item }) => (
               <View style={styles.carteLivre}>
