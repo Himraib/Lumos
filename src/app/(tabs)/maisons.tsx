@@ -8,16 +8,8 @@ import {
   View,
 } from "react-native";
 
-const API = "https://potterapi-fedeperin.vercel.app/fr/houses";
-
-type Maison = {
-  house: string;
-  emoji: string;
-  founder: string;
-  colors: string[];
-  animal: string;
-  index: number;
-};
+import { getMaisons } from "../../api/potter";
+import type { Maison } from "../../api/potter";
 
 const couleurs: Record<string, string> = {
   red: "#C94C4C",
@@ -31,21 +23,14 @@ const couleurs: Record<string, string> = {
 
 export default function Maisons() {
   const [maisons, setMaisons] = useState<Maison[]>([]);
-  const [search, setSearch] = useState("");
+  const [recherche, setRecherche] = useState("");
   const [chargement, setChargement] = useState(true);
   const [erreur, setErreur] = useState("");
 
   useEffect(() => {
     async function charger() {
       try {
-        const reponse = await fetch(API);
-
-        if (!reponse.ok) {
-          throw new Error("Erreur API");
-        }
-
-        const data: Maison[] = await reponse.json();
-        setMaisons(data);
+        setMaisons(await getMaisons());
       } catch {
         setErreur("Impossible de charger les maisons.");
       } finally {
@@ -56,10 +41,10 @@ export default function Maisons() {
     charger();
   }, []);
 
-  const visibles = maisons.filter((maison) =>
+  const maisonsVisibles = maisons.filter((maison) =>
     `${maison.house} ${maison.founder} ${maison.animal}`
       .toLowerCase()
-      .includes(search.toLowerCase()),
+      .includes(recherche.toLowerCase()),
   );
 
   if (chargement) {
@@ -87,20 +72,20 @@ export default function Maisons() {
         style={styles.recherche}
         placeholder="Rechercher une maison..."
         placeholderTextColor="#A0A0A0"
-        value={search}
-        onChangeText={setSearch}
+        value={recherche}
+        onChangeText={setRecherche}
       />
 
       <FlatList
-        data={visibles}
-        keyExtractor={(item) => String(item.index)}
+        data={maisonsVisibles}
+        keyExtractor={(maison) => String(maison.index)}
         contentContainerStyle={styles.liste}
         renderItem={({ item }) => {
-          const accent = couleurs[item.colors[0]?.toLowerCase()] ?? "#D4AF37";
+          const couleur = couleurs[item.colors[0]?.toLowerCase()] ?? "#D4AF37";
 
           return (
-            <View style={[styles.carte, { borderLeftColor: accent }]}>
-              <View style={[styles.embleme, { backgroundColor: `${accent}26` }]}>
+            <View style={[styles.carte, { borderLeftColor: couleur }]}>
+              <View style={[styles.embleme, { backgroundColor: `${couleur}26` }]}>
                 <Text style={styles.emoji}>{item.emoji}</Text>
               </View>
 
