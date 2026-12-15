@@ -1,0 +1,46 @@
+[
+  {
+    "house": "Gryffondor",
+    "emoji": "🦁",
+    "founder": "Godric Gryffondor",
+    "colors": [
+      "red",
+      "gold"
+    ],
+    "animal": "Lion",
+    "index": 0
+  },
+  {
+    "house": "Poufsouffle",
+    "emoji": "🦡",
+    "founder": "Helga Poufsouffle",
+    "colors": [
+      "yellow",
+      "black"
+    ],
+    "animal": "Blaireau",
+    "index": 1
+  },
+  {
+    "house": "Serdaigle",
+    "emoji": "🦅",
+    "founder": "Rowena Serdaigle",
+    "colors": [
+      "blue",
+      "yellow"
+    ],
+    "animal": "Corbeau",
+    "index": 2
+  },
+  {
+    "house": "Serpentard",
+    "emoji": "🐍",
+    "founder": "Salazar Serpentard",
+    "colors": [
+      "green",
+      "silver"
+    ],
+    "animal": "Serpent",
+    "index": 3
+  }
+]

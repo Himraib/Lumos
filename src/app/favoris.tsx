@@ -16,6 +16,7 @@ import { getElements, LIBELLES, type Element } from "@/api/elements";
 import { CarteElement } from "@/components/carte-element";
 import { Icone } from "@/components/icone";
 import { Couleurs } from "@/constants/couleurs";
+import { useFavoris } from "@/context/FavorisContext";
 import { useDonneesUtilisateur } from "@/storage/donnees-utilisateur";
 
 type Filtre = "personnages" | "livres" | "sorts";
@@ -27,6 +28,23 @@ export default function Favoris() {
   const router = useRouter();
   const params = useLocalSearchParams<{ categorie?: Filtre }>();
   const { donnees, basculerFavori } = useDonneesUtilisateur();
+  // Les personnages favoris sont gérés par le FavorisContext d'Irame
+  // (bouton cœur de l'écran Personnages et de la fiche personnage).
+  const favorisPersonnages = useFavoris();
+
+  // Liste des index favoris pour une catégorie.
+  function listeFavoris(f: Filtre) {
+    return f === "personnages" ? favorisPersonnages.favoris : donnees.favoris[f];
+  }
+
+  // Retire un élément des favoris.
+  function retirerFavori(f: Filtre, index: number) {
+    if (f === "personnages") {
+      favorisPersonnages.toggleFavori(index);
+    } else {
+      basculerFavori(f, index);
+    }
+  }
 
   const [filtre, setFiltre] = useState<Filtre>(params.categorie ?? "personnages");
   const [catalogue, setCatalogue] = useState<Catalogue | null>(null);
@@ -57,7 +75,7 @@ export default function Favoris() {
 
   // On garde seulement les éléments mis en favori.
   const favoris = catalogue[filtre].filter((element) =>
-    donnees.favoris[filtre].includes(element.index)
+    listeFavoris(filtre).includes(element.index)
   );
 
   return (
@@ -70,7 +88,7 @@ export default function Favoris() {
             onPress={() => setFiltre(f)}
           >
             <Text style={[styles.filtreTexte, f === filtre && styles.filtreTexteActif]}>
-              {LIBELLES[f].pluriel} ({donnees.favoris[f].length})
+              {LIBELLES[f].pluriel} ({listeFavoris(f).length})
             </Text>
           </Pressable>
         ))}
@@ -97,7 +115,7 @@ export default function Favoris() {
             droite={
               <Pressable
                 style={styles.coeur}
-                onPress={() => basculerFavori(filtre, item.index)}
+                onPress={() => retirerFavori(filtre, item.index)}
                 accessibilityLabel={`Retirer ${item.titre} des favoris`}
               >
                 <Icone ios="heart.fill" material="favorite" couleur={Couleurs.favori} />

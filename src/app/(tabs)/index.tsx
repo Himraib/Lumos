@@ -14,8 +14,8 @@ import {
 
 import { useFavoris } from "../../context/FavorisContext";
 
-// Adresse de l'API Harry Potter
-const API = "https://potterapi-fedeperin.vercel.app/fr/characters";
+// Récupération des personnages depuis PotterAPI (avec copie de secours)
+import { getPersonnages } from "../../api/potter";
 
 // Type des personnages
 type Personnage = {
@@ -44,13 +44,7 @@ export default function Index() {
   useEffect(() => {
     async function charger() {
       try {
-        const reponse = await fetch(API);
-
-        if (!reponse.ok) {
-          throw new Error("Erreur API");
-        }
-
-        const data = await reponse.json();
+        const data = await getPersonnages();
         setPersonnages(data);
       } catch (error) {
         setErreur("Impossible de charger les personnages.");

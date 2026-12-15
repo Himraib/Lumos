@@ -11,6 +11,7 @@ import {
   View,
 } from "react-native";
 
+import { getPersonnages } from "../../api/potter";
 import { useFavoris } from "../../context/FavorisContext";
 
 type Personnage = {
@@ -40,16 +41,10 @@ export default function FichePersonnage() {
       setErreur("");
 
       try {
-        const reponse = await fetch(
-          `https://potterapi-fedeperin.vercel.app/fr/characters?index=${numero}`
-        );
-
-        if (!reponse.ok) {
-          throw new Error("Erreur API");
-        }
-
-        const data = await reponse.json();
-        if (!data || Array.isArray(data)) {
+        // On récupère la liste et on garde le personnage demandé
+        const liste = await getPersonnages();
+        const data = liste.find((p) => p.index === numero);
+        if (!data) {
           throw new Error("Personnage introuvable");
         }
 

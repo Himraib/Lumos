@@ -1,0 +1,362 @@
+[
+  {
+    "spell": "Accio",
+    "use": "Charme d'invocation",
+    "index": 0
+  },
+  {
+    "spell": "Glisseo",
+    "use": "Transformez une échelle en toboggan",
+    "index": 1
+  },
+  {
+    "spell": "Impervius",
+    "use": "Protège le lanceur de diverses substances, notamment l'eau et le feu",
+    "index": 2
+  },
+  {
+    "spell": "Wingardium Leviosa/Locomotor",
+    "use": "Fait léviter les objets",
+    "index": 3
+  },
+  {
+    "spell": "Scourgify",
+    "use": "Nettoyer diverses choses",
+    "index": 4
+  },
+  {
+    "spell": "Portus",
+    "use": "Créer un portoloin",
+    "index": 5
+  },
+  {
+    "spell": "Orchideous",
+    "use": "Fait pousser des fleurs du bout de la baguette",
+    "index": 6
+  },
+  {
+    "spell": "Lumos",
+    "use": "Fait émettre de la lumière à la baguette",
+    "index": 7
+  },
+  {
+    "spell": "Reparo",
+    "use": "Réparer les objets cassés",
+    "index": 8
+  },
+  {
+    "spell": "Reducio",
+    "use": "Réduire les objets",
+    "index": 9
+  },
+  {
+    "spell": "Pack",
+    "use": "Préparez vos malles et vos bagages",
+    "index": 10
+  },
+  {
+    "spell": "Riddikulus",
+    "use": "Transformez les Boggarts en une forme amusante",
+    "index": 11
+  },
+  {
+    "spell": "Protego",
+    "use": "Protège le lanceur des malédictions",
+    "index": 12
+  },
+  {
+    "spell": "Muffliato",
+    "use": "Empêcher les autres personnes à proximité d'écouter les conversations",
+    "index": 13
+  },
+  {
+    "spell": "Silencio/Langlock",
+    "use": "Empêche quelqu'un de parler (coller votre langue au palais)",
+    "index": 14
+  },
+  {
+    "spell": "Expelliarmus",
+    "use": "Charme désarmant",
+    "index": 15
+  },
+  {
+    "spell": "Oblivate",
+    "use": "Effacer les souvenirs",
+    "index": 16
+  },
+  {
+    "spell": "Episkey",
+    "use": "Guérit les blessures mineures",
+    "index": 17
+  },
+  {
+    "spell": "Tergeo",
+    "use": "Nettoyer les surfaces",
+    "index": 18
+  },
+  {
+    "spell": "Relashio",
+    "use": "Force la cible à lâcher ce qu'elle tient",
+    "index": 19
+  },
+  {
+    "spell": "Confundo",
+    "use": "Crée de la confusion et rend les autres facilement susceptibles d'être influencés",
+    "index": 20
+  },
+  {
+    "spell": "Expecto Patronum",
+    "use": "Charme Patronus",
+    "index": 21
+  },
+  {
+    "spell": "Ferula",
+    "use": "Invoquer des bandages",
+    "index": 22
+  },
+  {
+    "spell": "Evanesco",
+    "use": "Sort de disparition",
+    "index": 23
+  },
+  {
+    "spell": "Alohomora",
+    "use": "Ouvrir les serrures",
+    "index": 24
+  },
+  {
+    "spell": "Nox",
+    "use": "Éteignez Lumos",
+    "index": 25
+  },
+  {
+    "spell": "Quietus",
+    "use": "Faites taire la voix amplifiée comme par magie",
+    "index": 26
+  },
+  {
+    "spell": "Incendio",
+    "use": "Créer du feu",
+    "index": 27
+  },
+  {
+    "spell": "Homenum Revelio",
+    "use": "Révéler les personnes proches",
+    "index": 28
+  },
+  {
+    "spell": "Prior Incantato",
+    "use": "Révéler le dernier sort lancé",
+    "index": 29
+  },
+  {
+    "spell": "Finite Incantatem",
+    "use": "Annule les effets de nombreux sorts",
+    "index": 30
+  },
+  {
+    "spell": "Erecto",
+    "use": "Installer des tentes ou d'autres structures",
+    "index": 31
+  },
+  {
+    "spell": "Diffindo",
+    "use": "Matériau coupé ou déchiré",
+    "index": 32
+  },
+  {
+    "spell": "Stupefy",
+    "use": "Étourdit la cible",
+    "index": 33
+  },
+  {
+    "spell": "Repelo Muggletum",
+    "use": "Repousse les Moldus",
+    "index": 34
+  },
+  {
+    "spell": "Avada Kedavra",
+    "use": "La malédiction meurtrière",
+    "index": 35
+  },
+  {
+    "spell": "Aguamenti",
+    "use": "Tirer de l'eau avec la baguette",
+    "index": 36
+  },
+  {
+    "spell": "Geminio",
+    "use": "Crée une copie temporaire et sans valeur de n'importe quel objet",
+    "index": 37
+  },
+  {
+    "spell": "Locomotor Mortis",
+    "use": "Malédiction de verrouillage des jambes",
+    "index": 38
+  },
+  {
+    "spell": "Anapneo",
+    "use": "Dégager les voies respiratoires de quelqu'un",
+    "index": 39
+  },
+  {
+    "spell": "Reducto",
+    "use": "Objet explosé",
+    "index": 40
+  },
+  {
+    "spell": "Obscuro",
+    "use": "Cible aux yeux bandés",
+    "index": 41
+  },
+  {
+    "spell": "Impedimenta",
+    "use": "Geler quelqu'un qui s'avance vers vous",
+    "index": 42
+  },
+  {
+    "spell": "Cave Inimicum/Protego Totalum",
+    "use": "Renforce les défenses d'une zone",
+    "index": 43
+  },
+  {
+    "spell": "Meteolojinx Recanto",
+    "use": "Met fin aux effets des épisodes météorologiques",
+    "index": 44
+  },
+  {
+    "spell": "Specialis Revelio",
+    "use": "Révéler les propriétés magiques cachées d'un objet",
+    "index": 45
+  },
+  {
+    "spell": "Descendo",
+    "use": "Déplacer les objets vers le bas",
+    "index": 46
+  },
+  {
+    "spell": "Defodio",
+    "use": "Sculptez la pierre et l'acier",
+    "index": 47
+  },
+  {
+    "spell": "Aparecium",
+    "use": "Faire apparaître de l'encre invisible",
+    "index": 48
+  },
+  {
+    "spell": "Piertotum Locomotor",
+    "use": "Animer des statues",
+    "index": 49
+  },
+  {
+    "spell": "Imperio",
+    "use": "Fait obéir la cible à chaque commande",
+    "index": 50
+  },
+  {
+    "spell": "Fidelius Charm",
+    "use": "Lier un secret à l'âme d'un gardien des secrets",
+    "index": 51
+  },
+  {
+    "spell": "Avis/Oppugno",
+    "use": "Tirez sur une volée d'oiseaux avec une baguette",
+    "index": 52
+  },
+  {
+    "spell": "Expulso",
+    "use": "Exploser des objets",
+    "index": 53
+  },
+  {
+    "spell": "Legilimens",
+    "use": "Révèle les souvenirs et les pensées de la cible",
+    "index": 54
+  },
+  {
+    "spell": "Duro",
+    "use": "Durcit les objets",
+    "index": 55
+  },
+  {
+    "spell": "Sonorus",
+    "use": "Amplifie la voix",
+    "index": 56
+  },
+  {
+    "spell": "Deprimo",
+    "use": "Crée une grande pression à la baisse",
+    "index": 57
+  },
+  {
+    "spell": "Levicorpus",
+    "use": "Fait léviter la cible par la cheville",
+    "index": 58
+  },
+  {
+    "spell": "Liberacorpus",
+    "use": "Réduit la cible du lévicorpus",
+    "index": 59
+  },
+  {
+    "spell": "Mobilicorpus",
+    "use": "Déplacer les corps",
+    "index": 60
+  },
+  {
+    "spell": "Confringo",
+    "use": "Fait exploser les objets en feu",
+    "index": 61
+  },
+  {
+    "spell": "Densaugeo",
+    "use": "Fait pousser les dents rapidement",
+    "index": 62
+  },
+  {
+    "spell": "Incarcarous",
+    "use": "Attacher quelqu'un avec des cordes",
+    "index": 63
+  },
+  {
+    "spell": "Deletrius",
+    "use": "Annule les effets de Prior Incantato",
+    "index": 64
+  },
+  {
+    "spell": "Rictusempra",
+    "use": "Le charme chatouillant",
+    "index": 65
+  },
+  {
+    "spell": "Petrificus Totalus",
+    "use": "La cible de rendu est complètement immobile",
+    "index": 66
+  },
+  {
+    "spell": "Fiendfyre Curse",
+    "use": "Ça fait un putain de feu",
+    "index": 67
+  },
+  {
+    "spell": "Tarantallegra",
+    "use": "Force la cible à danser",
+    "index": 68
+  },
+  {
+    "spell": "Morsmordre",
+    "use": "Invoquer la marque des ténèbres",
+    "index": 69
+  },
+  {
+    "spell": "Sectumsempra",
+    "use": "Provoque de graves lacérations",
+    "index": 70
+  },
+  {
+    "spell": "Crucio",
+    "use": "Provoque une immense douleur",
+    "index": 71
+  }
+]
